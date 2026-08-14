@@ -1,0 +1,1656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WH- Questions | Game of Thrones & House of the Dragon</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --terracota: #C4622A;
+    --azul: #3D5A80;
+    --mostarda: #D4883A;
+    --verde: #7A9E8A;
+    --cinza: #B8C4CC;
+    --fundo: #F5F0E8;
+    --fundo-dark: #EDE7D9;
+    --texto: #2A2A2A;
+    --branco: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--azul);
+    color: white;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .header-blobs {
+    position: absolute; inset: 0; pointer-events: none; opacity: 0.15;
+  }
+  .header-blobs circle { fill: var(--mostarda); }
+  .header-inner {
+    position: relative; z-index: 1;
+    max-width: 860px; margin: 0 auto;
+    padding: 48px 24px 40px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .header-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--mostarda); opacity: 0.9;
+  }
+  .header-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(32px, 6vw, 52px);
+    line-height: 1.1;
+    color: white;
+  }
+  .header-chips {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px;
+  }
+  .chip {
+    background: var(--mostarda);
+    color: white;
+    font-size: 12px; font-weight: 600;
+    padding: 4px 12px; border-radius: 20px;
+    letter-spacing: 0.5px;
+  }
+  .chip.verde { background: var(--verde); }
+  .chip.terracota { background: var(--terracota); }
+
+  /* ── TABS ── */
+  .tabs-bar {
+    background: var(--azul);
+    border-top: 1px solid rgba(255,255,255,0.15);
+    position: sticky; top: 0; z-index: 100;
+    overflow-x: auto; white-space: nowrap;
+    scrollbar-width: none;
+  }
+  .tabs-bar::-webkit-scrollbar { display: none; }
+  .tabs-inner {
+    max-width: 860px; margin: 0 auto;
+    display: flex; padding: 0 16px;
+  }
+  .tab-btn {
+    background: none; border: none;
+    color: rgba(255,255,255,0.6);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 600;
+    padding: 14px 18px;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { color: rgba(255,255,255,0.9); }
+  .tab-btn.active {
+    color: white;
+    border-bottom-color: var(--mostarda);
+  }
+
+  /* ── CONTENT ── */
+  .content { max-width: 860px; margin: 0 auto; padding: 40px 24px 80px; }
+  .tab-section { display: none; }
+  .tab-section.active { display: block; }
+
+  /* ── SECTION BLOCKS ── */
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px; color: var(--azul);
+    margin-bottom: 8px;
+  }
+  .section-subtitle {
+    font-size: 15px; color: #666;
+    margin-bottom: 28px;
+  }
+  .divider {
+    border: none; border-top: 2px solid var(--fundo-dark);
+    margin: 36px 0;
+  }
+
+  /* ── HOOK CARD ── */
+  .hook-card {
+    background: var(--azul);
+    color: white;
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 32px;
+    position: relative; overflow: hidden;
+  }
+  .hook-card::after {
+    content: '⚔️';
+    position: absolute; right: 24px; bottom: 16px;
+    font-size: 64px; opacity: 0.15;
+  }
+  .hook-card .eyebrow {
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--mostarda); margin-bottom: 12px;
+  }
+  .hook-card h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px; margin-bottom: 16px;
+  }
+  .hook-card p { font-size: 15px; line-height: 1.7; opacity: 0.9; }
+
+  /* ── VIDEO BOX ── */
+  .video-wrapper {
+    background: #000;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 12px;
+    aspect-ratio: 16/9;
+  }
+  .video-wrapper iframe {
+    width: 100%; height: 100%; border: none; display: block;
+  }
+  .video-caption {
+    font-size: 12px; color: #888; text-align: center;
+    margin-bottom: 32px;
+  }
+
+  .video-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; margin-bottom: 32px; flex-wrap: wrap;
+  }
+  .video-footer .video-caption { margin-bottom: 0; }
+  .yt-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #FF0000; color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 700;
+    padding: 9px 18px; border-radius: 8px;
+    text-decoration: none; white-space: nowrap;
+    transition: background 0.2s, transform 0.1s;
+    flex-shrink: 0;
+  }
+  .yt-btn:hover { background: #cc0000; transform: translateY(-1px); }
+
+  /* ── INFO CARDS ── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .info-card {
+    border-radius: 14px;
+    padding: 22px 20px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .info-card.azul { background: var(--azul); color: white; }
+  .info-card.terracota { background: var(--terracota); color: white; }
+  .info-card.mostarda { background: var(--mostarda); color: white; }
+  .info-card.verde { background: var(--verde); color: white; }
+  .info-card.cinza { background: var(--fundo-dark); color: var(--texto); }
+  .info-card .card-label {
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    opacity: 0.75;
+  }
+  .info-card .card-word {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px; line-height: 1.1;
+  }
+  .info-card .card-meaning {
+    font-size: 13px; opacity: 0.85; margin-top: 4px;
+  }
+  .info-card .card-example {
+    font-size: 13px; font-style: italic; opacity: 0.8; margin-top: 4px;
+    border-top: 1px solid rgba(255,255,255,0.2); padding-top: 8px;
+  }
+  .info-card.cinza .card-example { border-top-color: rgba(0,0,0,0.1); }
+
+  /* ── REAL TALK ── */
+  .real-talk {
+    background: var(--terracota);
+    color: white;
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin: 28px 0;
+    display: flex; gap: 16px; align-items: flex-start;
+  }
+  .real-talk-icon { font-size: 28px; flex-shrink: 0; margin-top: 2px; }
+  .real-talk-label {
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    opacity: 0.8; margin-bottom: 6px;
+  }
+  .real-talk p { font-size: 15px; line-height: 1.7; }
+
+  /* ── EXERCISE CARDS ── */
+  .exercise-block { margin-bottom: 28px; }
+  .exercise-title {
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--terracota); margin-bottom: 16px;
+  }
+  .question-card {
+    background: white;
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-bottom: 12px;
+    border-left: 4px solid var(--cinza);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    transition: border-color 0.2s;
+  }
+  .question-card:hover { border-left-color: var(--azul); }
+  .question-card .q-label {
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--cinza); margin-bottom: 8px;
+  }
+  .question-card .q-text {
+    font-size: 17px; font-weight: 600; color: var(--azul);
+    margin-bottom: 10px;
+  }
+  .question-card .q-hint {
+    font-size: 13px; color: #888; font-style: italic;
+  }
+
+  /* ── REVEAL ANSWERS ── */
+  .reveal-btn {
+    background: var(--mostarda);
+    color: white;
+    border: none; border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; font-weight: 600;
+    padding: 12px 24px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    margin-top: 8px;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .reveal-btn:hover { background: #bf7530; transform: translateY(-1px); }
+  .reveal-btn:active { transform: translateY(0); }
+  .answer-box {
+    background: #FFF8EE;
+    border: 2px solid var(--mostarda);
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-top: 14px;
+    display: none;
+  }
+  .answer-box.visible { display: block; }
+  .answer-box .answer-label {
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--mostarda); margin-bottom: 10px;
+  }
+  .answer-item {
+    font-size: 14px; padding: 6px 0;
+    border-bottom: 1px solid rgba(212,136,58,0.15);
+    display: flex; gap: 10px;
+  }
+  .answer-item:last-child { border-bottom: none; }
+  .answer-item .num { color: var(--mostarda); font-weight: 700; min-width: 20px; }
+
+  /* ── CONVERSATION CARDS ── */
+  .convo-pair {
+    background: white;
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .bubble {
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 15px;
+    margin-bottom: 8px;
+    max-width: 85%;
+  }
+  .bubble:last-child { margin-bottom: 0; }
+  .bubble.you {
+    background: var(--azul); color: white;
+    border-bottom-left-radius: 4px;
+  }
+  .bubble.them {
+    background: var(--fundo-dark); color: var(--texto);
+    border-bottom-right-radius: 4px;
+    margin-left: auto;
+  }
+  .bubble .bubble-label {
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    opacity: 0.65; margin-bottom: 4px;
+  }
+  .bubble strong { color: var(--mostarda); }
+  .bubble.you strong { color: #FFD599; }
+
+  /* ── SCRAMBLE GAME ── */
+  .scramble-area { margin: 20px 0; }
+  .scramble-sentence {
+    background: white;
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .scramble-sentence .context {
+    font-size: 12px; color: #888; font-style: italic; margin-bottom: 10px;
+  }
+  .words-pool {
+    display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0;
+  }
+  .word-tile {
+    background: var(--azul); color: white;
+    font-size: 14px; font-weight: 600;
+    padding: 8px 14px; border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+    user-select: none;
+  }
+  .word-tile:hover { background: #2d4460; transform: translateY(-2px); }
+  .word-tile.used { background: var(--cinza); cursor: default; transform: none; }
+  .answer-area {
+    min-height: 48px;
+    background: var(--fundo-dark);
+    border-radius: 10px;
+    padding: 10px 14px;
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    border: 2px dashed var(--cinza);
+  }
+  .answer-area.correct { border-color: var(--verde); background: #EEF5F1; }
+  .answer-area.wrong { border-color: var(--terracota); background: #FDF0EB; }
+  .placed-tile {
+    background: var(--mostarda); color: white;
+    font-size: 14px; font-weight: 600;
+    padding: 6px 12px; border-radius: 8px;
+    cursor: pointer;
+  }
+  .scramble-feedback {
+    font-size: 13px; font-weight: 600; margin-top: 8px; height: 18px;
+  }
+  .scramble-feedback.ok { color: var(--verde); }
+  .scramble-feedback.no { color: var(--terracota); }
+  .scramble-controls { display: flex; gap: 10px; margin-top: 10px; }
+  .btn-check {
+    background: var(--azul); color: white;
+    border: none; border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 600;
+    padding: 9px 18px; cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-check:hover { background: #2d4460; }
+  .btn-clear {
+    background: var(--fundo-dark); color: #666;
+    border: none; border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 600;
+    padding: 9px 18px; cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-clear:hover { background: var(--cinza); }
+
+  /* ── VOCAB TABLE ── */
+  .vocab-table {
+    width: 100%; border-collapse: collapse;
+    background: white; border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    margin-bottom: 28px;
+  }
+  .vocab-table thead { background: var(--azul); color: white; }
+  .vocab-table thead th {
+    padding: 14px 18px; text-align: left;
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase;
+  }
+  .vocab-table tbody tr:nth-child(even) { background: var(--fundo); }
+  .vocab-table tbody td { padding: 13px 18px; font-size: 14px; }
+  .vocab-table tbody td:first-child { font-weight: 700; color: var(--azul); font-size: 15px; }
+
+  /* ── STUDY PLAN ── */
+  .sp-day-card {
+    border-radius: 18px;
+    overflow: hidden;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  }
+  .sp-day-header {
+    padding: 22px 28px;
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .sp-day1 .sp-day-header { background: var(--azul); color: white; }
+  .sp-day2 .sp-day-header { background: var(--terracota); color: white; }
+  .sp-day-badge {
+    font-size: 11px; font-weight: 800;
+    letter-spacing: 2px; text-transform: uppercase;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 12px; border-radius: 20px;
+  }
+  .sp-day-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px; flex: 1;
+  }
+  .sp-day-time {
+    font-size: 13px; opacity: 0.8;
+  }
+  .sp-day-body {
+    background: white;
+    padding: 28px;
+    display: flex; flex-direction: column; gap: 20px;
+  }
+  .sp-step {
+    display: flex; gap: 16px; align-items: flex-start;
+  }
+  .sp-step-num {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 800; color: white;
+    flex-shrink: 0; margin-top: 2px;
+  }
+  .sp-day1 .sp-step-num { background: var(--azul); }
+  .sp-day2 .sp-step-num { background: var(--terracota); }
+  .sp-step-title {
+    font-size: 16px; font-weight: 700;
+    color: var(--texto); margin-bottom: 6px;
+  }
+  .sp-step-desc {
+    font-size: 14px; color: #555; line-height: 1.6;
+  }
+  .sp-step-desc strong { color: var(--texto); }
+  .sp-checklist {
+    margin-top: 12px;
+    display: flex; flex-direction: column; gap: 7px;
+  }
+  .sp-check {
+    font-size: 14px; color: #444;
+    display: flex; gap: 8px; align-items: baseline;
+  }
+  .sp-check em { color: var(--azul); font-style: normal; font-weight: 700; }
+  .sp-tip-box {
+    background: #FFF8EE;
+    border: 2px solid var(--mostarda);
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-size: 14px; color: #555; line-height: 1.6;
+  }
+  .sp-tip-box.sp-tip-green {
+    background: #EEF5F1;
+    border-color: var(--verde);
+  }
+  .sp-tip-box strong { color: var(--texto); }
+
+  /* ── PAST CHUNK CARDS ── */
+  .past-chunk-card {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    border-left: 5px solid var(--mostarda);
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .pc-situation {
+    font-size: 13px; color: #888; font-style: italic;
+  }
+  .pc-chunk {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px; color: var(--azul); line-height: 1.2;
+  }
+  .pc-chunk strong { color: var(--terracota); }
+  .pc-phonetic {
+    font-size: 12px; color: var(--cinza); letter-spacing: 0.5px;
+  }
+  .pc-tip {
+    font-size: 13px; color: #555;
+    background: var(--fundo-dark);
+    border-radius: 8px; padding: 10px 14px;
+  }
+  .pc-examples {
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .pc-ex {
+    font-size: 14px; color: #444;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--fundo-dark);
+  }
+  .pc-ex:last-child { border-bottom: none; }
+  .pc-ex strong { color: var(--terracota); }
+
+  /* ── SLANG CARDS ── */
+  .slang-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .slang-card {
+    background: white;
+    border-radius: 16px;
+    padding: 22px 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    display: flex; flex-direction: column; gap: 8px;
+    border-top: 4px solid var(--azul);
+  }
+  .slang-emoji { font-size: 32px; line-height: 1; }
+  .slang-expression {
+    font-family: 'DM Serif Display', serif;
+    font-size: 24px; color: var(--azul);
+  }
+  .slang-phonetic {
+    font-size: 12px; color: var(--cinza); letter-spacing: 0.3px;
+  }
+  .slang-context {
+    font-size: 13px; color: #666; font-style: italic;
+    border-left: 3px solid var(--cinza);
+    padding-left: 10px;
+  }
+  .slang-example {
+    font-size: 14px; color: #444;
+    background: var(--fundo-dark);
+    border-radius: 8px; padding: 9px 12px;
+  }
+  .reveal-slang-btn {
+    background: var(--azul); color: white;
+    border: none; border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 600;
+    padding: 9px 16px; cursor: pointer;
+    transition: background 0.2s;
+    align-self: flex-start;
+    margin-top: 4px;
+  }
+  .reveal-slang-btn:hover { background: #2d4460; }
+  .slang-translation {
+    display: none;
+    font-size: 15px; font-weight: 700;
+    color: var(--terracota);
+    background: #FDF0EB;
+    border-radius: 8px; padding: 10px 14px;
+    border-left: 4px solid var(--terracota);
+  }
+  .slang-translation.visible { display: block; }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--azul);
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 24px;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+  }
+  .footer strong { color: white; }
+
+  /* ── CONVERSATION QUESTION CARDS ── */
+  .convo-card-block { display: flex; flex-direction: column; gap: 14px; margin-bottom: 8px; }
+
+  .convo-question-card {
+    background: white;
+    border-radius: 16px;
+    padding: 24px 24px 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    border-top: 4px solid var(--azul);
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .convo-question-card.highlight-terracota { border-top-color: var(--terracota); }
+  .convo-question-card.highlight-verde { border-top-color: var(--verde); }
+
+  .cq-wh {
+    display: inline-block;
+    background: var(--azul); color: white;
+    font-size: 11px; font-weight: 800;
+    letter-spacing: 2.5px;
+    padding: 4px 12px; border-radius: 20px;
+    align-self: flex-start;
+  }
+  .cq-question {
+    font-size: 18px; font-weight: 600;
+    color: var(--texto); line-height: 1.45;
+    font-family: 'DM Serif Display', serif;
+  }
+  .cq-followup {
+    font-size: 14px; color: #666;
+    background: var(--fundo-dark);
+    border-radius: 10px; padding: 10px 14px;
+    display: flex; gap: 6px; align-items: flex-start; flex-wrap: wrap;
+  }
+  .cq-followup-label {
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--mostarda); flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .cq-starters {
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .starter-tag {
+    background: var(--fundo-dark);
+    color: var(--azul);
+    font-size: 13px; font-weight: 500;
+    padding: 5px 12px; border-radius: 20px;
+    border: 1px solid var(--cinza);
+    font-style: italic;
+  }
+
+  /* ── YOUTUBE LINK CARD ── */
+  .yt-link-card {
+    display: flex; gap: 0;
+    border-radius: 16px; overflow: hidden;
+    background: #111;
+    text-decoration: none;
+    margin-bottom: 28px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.18);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .yt-link-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.22);
+  }
+  .yt-thumb {
+    position: relative; flex-shrink: 0;
+    width: 220px; min-height: 130px;
+    overflow: hidden;
+  }
+  .yt-thumb img {
+    width: 100%; height: 100%;
+    object-fit: cover; display: block;
+    filter: brightness(0.85);
+  }
+  .yt-play-btn {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px; color: white;
+    background: rgba(0,0,0,0.35);
+    transition: background 0.2s;
+  }
+  .yt-link-card:hover .yt-play-btn { background: rgba(196,98,42,0.7); }
+  .yt-info {
+    padding: 20px 22px;
+    display: flex; flex-direction: column; gap: 8px;
+    justify-content: center;
+  }
+  .yt-label {
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 2px; color: var(--terracota);
+  }
+  .yt-title {
+    font-size: 16px; font-weight: 600; color: white;
+    line-height: 1.4;
+  }
+  .yt-tip {
+    font-size: 13px; color: rgba(255,255,255,0.6);
+  }
+  .yt-tip strong { color: rgba(255,255,255,0.85); }
+  @media (max-width: 600px) {
+    .yt-link-card { flex-direction: column; }
+    .yt-thumb { width: 100%; min-height: 180px; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .header-inner { padding: 36px 16px 32px; }
+    .content { padding: 28px 16px 60px; }
+    .cards-grid { grid-template-columns: 1fr 1fr; }
+    .info-card .card-word { font-size: 22px; }
+    .hook-card h2 { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <svg class="header-blobs" viewBox="0 0 860 220" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+    <circle cx="780" cy="40" r="90"/>
+    <circle cx="100" cy="200" r="70"/>
+    <circle cx="500" cy="10" r="50"/>
+  </svg>
+  <div class="header-inner">
+    <div class="header-eyebrow">Protocolo do Inglês · Módulo 03</div>
+    <h1 class="header-title">WH- Questions<br>⚔️ Game of Thrones</h1>
+    <div class="header-chips">
+      <span class="chip">Who · What · Where</span>
+      <span class="chip verde">When · Why · How</span>
+      <span class="chip terracota">Conversação A2→B1</span>
+    </div>
+  </div>
+</header>
+
+<!-- TABS -->
+<nav class="tabs-bar">
+  <div class="tabs-inner">
+    <button class="tab-btn active" onclick="showTab('hook')">🎬 Hook</button>
+    <button class="tab-btn" onclick="showTab('wh')">📖 WH- Words</button>
+    <button class="tab-btn" onclick="showTab('got-trailer')">⚔️ GoT Trailer</button>
+    <button class="tab-btn" onclick="showTab('hotd-trailer')">🐉 HotD Trailer</button>
+    <button class="tab-btn" onclick="showTab('practice')">💬 Conversação</button>
+    <button class="tab-btn" onclick="showTab('game')">🎮 Jogo</button>
+    <button class="tab-btn" onclick="showTab('pasttaste')">⏳ Passado</button>
+    <button class="tab-btn" onclick="showTab('slang')">🤯 Gírias</button>
+    <button class="tab-btn" onclick="showTab('studyplan')">📅 Study Plan</button>
+  </div>
+</nav>
+
+<!-- CONTENT -->
+<div class="content">
+
+  <!-- ══ TAB: HOOK ══ -->
+  <section class="tab-section active" id="tab-hook">
+    <div class="hook-card">
+      <div class="eyebrow">Warm Up · Aquecimento</div>
+      <h2>You know the show.<br>Now ask the right questions.</h2>
+      <p>Game of Thrones e House of the Dragon são séries cheias de drama, traição e dragões. 
+         Mas hoje você vai usar esse universo para praticar algo essencial: fazer perguntas em inglês do mundo real.</p>
+    </div>
+
+    <h2 class="section-title">Think about it…</h2>
+    <p class="section-subtitle">Antes de qualquer coisa, tente responder em voz alta:</p>
+
+    <div class="cards-grid">
+      <div class="info-card azul">
+        <div class="card-label">Question 1</div>
+        <div class="card-word" style="font-size:18px;">Who is your favorite character in Game of Thrones?</div>
+      </div>
+      <div class="info-card mostarda">
+        <div class="card-label">Question 2</div>
+        <div class="card-word" style="font-size:18px;">Where does most of the story happen?</div>
+      </div>
+      <div class="info-card verde">
+        <div class="card-label">Question 3</div>
+        <div class="card-word" style="font-size:18px;">Why do you like this kind of show?</div>
+      </div>
+      <div class="info-card terracota">
+        <div class="card-label">Question 4</div>
+        <div class="card-word" style="font-size:18px;">How many seasons does Game of Thrones have?</div>
+      </div>
+    </div>
+
+    <div class="real-talk">
+      <div class="real-talk-icon">🎯</div>
+      <div>
+        <div class="real-talk-label">Objetivo da aula</div>
+        <p>Usar WH- questions pra falar de verdade sobre séries que você ama. Nada de frases soltas — o foco é <strong>conversa real</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ TAB: WH WORDS ══ -->
+  <section class="tab-section" id="tab-wh">
+    <h2 class="section-title">The WH- Words</h2>
+    <p class="section-subtitle">Seis palavras mágicas. Cada uma abre um tipo de pergunta diferente.</p>
+
+    <div class="cards-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+      <div class="info-card azul">
+        <div class="card-label">Person · Pessoa</div>
+        <div class="card-word">WHO</div>
+        <div class="card-meaning">Pergunta sobre uma pessoa</div>
+        <div class="card-example">"Who is Jon Snow?"</div>
+      </div>
+      <div class="info-card terracota">
+        <div class="card-label">Thing · Coisa</div>
+        <div class="card-word">WHAT</div>
+        <div class="card-meaning">Pergunta sobre uma coisa ou ação</div>
+        <div class="card-example">"What happens in the end?"</div>
+      </div>
+      <div class="info-card mostarda">
+        <div class="card-label">Place · Lugar</div>
+        <div class="card-word">WHERE</div>
+        <div class="card-meaning">Pergunta sobre um lugar</div>
+        <div class="card-example">"Where is Winterfell?"</div>
+      </div>
+      <div class="info-card verde">
+        <div class="card-label">Time · Tempo</div>
+        <div class="card-word">WHEN</div>
+        <div class="card-meaning">Pergunta sobre hora ou data</div>
+        <div class="card-example">"When does Season 1 start?"</div>
+      </div>
+      <div class="info-card cinza">
+        <div class="card-label">Reason · Motivo</div>
+        <div class="card-word" style="color:var(--azul);">WHY</div>
+        <div class="card-meaning">Pergunta sobre o motivo</div>
+        <div class="card-example">"Why do people love this show?"</div>
+      </div>
+      <div class="info-card azul" style="background: #2d4460;">
+        <div class="card-label">Manner · Modo</div>
+        <div class="card-word">HOW</div>
+        <div class="card-meaning">Pergunta sobre jeito ou quantidade</div>
+        <div class="card-example">"How does Daenerys get her dragons?"</div>
+      </div>
+    </div>
+
+    <div class="real-talk">
+      <div class="real-talk-icon">💡</div>
+      <div>
+        <div class="real-talk-label">Real Talk</div>
+        <p><strong>A estrutura é sempre a mesma:</strong> WH- word + auxiliary (do/does/did/is/are/was/were) + subject + verb?<br>
+        <em>"Where does the story happen?" / "Who is the main character?"</em></p>
+      </div>
+    </div>
+
+    <h3 style="font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--azul); margin-bottom: 16px;">Quick Reference Table</h3>
+    <table class="vocab-table">
+      <thead>
+        <tr>
+          <th>WH- Word</th>
+          <th>Em português</th>
+          <th>Exemplo com GoT</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>WHO</td><td>Quem</td><td>Who kills the Night King?</td></tr>
+        <tr><td>WHAT</td><td>O que / Qual</td><td>What is the Iron Throne?</td></tr>
+        <tr><td>WHERE</td><td>Onde</td><td>Where do the Starks live?</td></tr>
+        <tr><td>WHEN</td><td>Quando</td><td>When does winter come?</td></tr>
+        <tr><td>WHY</td><td>Por que</td><td>Why does Ned Stark die?</td></tr>
+        <tr><td>HOW</td><td>Como / Quanto</td><td>How many dragons does Daenerys have?</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ══ TAB: GOT TRAILER ══ -->
+  <section class="tab-section" id="tab-got-trailer">
+    <h2 class="section-title">Game of Thrones</h2>
+    <p class="section-subtitle">Assista o trailer oficial com legenda ativada. Depois responda as perguntas.</p>
+
+    <div class="video-wrapper">
+      <iframe src="https://www.youtube-nocookie.com/embed/KPLWWIOCOOQ?rel=0&cc_load_policy=1&cc_lang_pref=en" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+    </div>
+    <div class="video-footer">
+      <p class="video-caption">Game of Thrones | Official Series Trailer | HBO · ⚙️ Ative CC para legendas em inglês</p>
+      <a href="https://www.youtube.com/watch?v=KPLWWIOCOOQ" target="_blank" class="yt-btn">▶ Abrir no YouTube</a>
+    </div>
+
+    <div class="exercise-block">
+      <div class="exercise-title">📋 Perguntas sobre o trailer — responda em voz alta</div>
+
+      <div class="question-card">
+        <div class="q-label">Question 1</div>
+        <div class="q-text">WHO are the main families in Game of Thrones?</div>
+        <div class="q-hint">💬 I think the main families are… / I'm not sure, but I think…</div>
+      </div>
+      <div class="question-card">
+        <div class="q-label">Question 2</div>
+        <div class="q-text">WHERE does the story take place?</div>
+        <div class="q-hint">💬 The story takes place in…</div>
+      </div>
+      <div class="question-card">
+        <div class="q-label">Question 3</div>
+        <div class="q-text">WHAT do the characters fight for?</div>
+        <div class="q-hint">💬 They fight for… / I think they want to…</div>
+      </div>
+      <div class="question-card">
+        <div class="q-label">Question 4</div>
+        <div class="q-text">WHY is Game of Thrones so popular?</div>
+        <div class="q-hint">💬 I think it's popular because…</div>
+      </div>
+      <div class="question-card">
+        <div class="q-label">Question 5</div>
+        <div class="q-text">HOW does the trailer make you feel?</div>
+        <div class="q-hint">💬 It makes me feel… / It looks…</div>
+      </div>
+    </div>
+
+    <button class="reveal-btn" onclick="toggleAnswer('ans-got')">
+      💡 Ver respostas modelo
+    </button>
+    <div class="answer-box" id="ans-got">
+      <div class="answer-label">Respostas modelo</div>
+      <div class="answer-item"><span class="num">1</span> The main families are the Starks and the Lannisters.</div>
+      <div class="answer-item"><span class="num">2</span> The story takes place in Westeros, a fictional kingdom.</div>
+      <div class="answer-item"><span class="num">3</span> They fight for power — specifically, for the Iron Throne.</div>
+      <div class="answer-item"><span class="num">4</span> It's popular because it has drama, action, complex characters, and unexpected deaths!</div>
+      <div class="answer-item"><span class="num">5</span> Open answer — any feeling is valid! "It makes me feel excited / nervous / curious…"</div>
+    </div>
+  </section>
+
+  <!-- ══ TAB: HOTD TRAILER ══ -->
+  <section class="tab-section" id="tab-hotd-trailer">
+    <h2 class="section-title">House of the Dragon</h2>
+    <p class="section-subtitle">Assista o trailer oficial com legenda. Depois compare com Game of Thrones.</p>
+
+    <div class="video-wrapper">
+      <iframe src="https://www.youtube-nocookie.com/embed/DotnJ7tTA34?rel=0&cc_load_policy=1&cc_lang_pref=en" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+    </div>
+    <div class="video-footer">
+      <p class="video-caption">House of the Dragon | Official Trailer | HBO Max · ⚙️ Ative CC para legendas em inglês</p>
+      <a href="https://www.youtube.com/watch?v=DotnJ7tTA34" target="_blank" class="yt-btn">▶ Abrir no YouTube</a>
+    </div>
+
+    <div class="exercise-block">
+      <div class="exercise-title">📋 Perguntas sobre o trailer</div>
+
+      <div class="question-card">
+        <div class="q-label">Question 1</div>
+        <div class="q-text">WHO is the main character in House of the Dragon?</div>
+        <div class="q-hint">💬 I think the main character is…</div>
+      </div>
+      <div class="question-card">
+        <div class="q-label">Question 2</div>
+        <div class="q-text">WHEN does the story happen — before or after Game of Thrones?</div>
+        <div class="q-hint">💬 The story happens… years before GoT.</div>
+      </div>
+      <div class="question-card">
+        <div class="q-label">Question 3</div>
+        <div class="q-text">HOW MANY dragons can you see in the trailer?</div>
+        <div class="q-hint">💬 I can see about… dragons in the trailer.</div>
+      </div>
+      <div class="question-card">
+        <div class="q-label">Question 4</div>
+        <div class="q-text">WHAT is the conflict about in this show?</div>
+        <div class="q-hint">💬 The conflict is about… / They're fighting over…</div>
+      </div>
+      <div class="question-card">
+        <div class="q-label">Question 5</div>
+        <div class="q-text">WHY do you think House of the Dragon exists? What is the connection to GoT?</div>
+        <div class="q-hint">💬 I think it exists because… / Maybe it is…</div>
+      </div>
+    </div>
+
+    <button class="reveal-btn" onclick="toggleAnswer('ans-hotd')">
+      💡 Ver respostas modelo
+    </button>
+    <div class="answer-box" id="ans-hotd">
+      <div class="answer-label">Respostas modelo</div>
+      <div class="answer-item"><span class="num">1</span> The main character is Princess Rhaenyra Targaryen.</div>
+      <div class="answer-item"><span class="num">2</span> The story happens about 200 years BEFORE Game of Thrones.</div>
+      <div class="answer-item"><span class="num">3</span> Open answer — watch and count! There are many Targaryen dragons.</div>
+      <div class="answer-item"><span class="num">4</span> The conflict is about succession — who will rule the Seven Kingdoms after King Viserys.</div>
+      <div class="answer-item"><span class="num">5</span> Open answer! Possible: "I think it is a prequel — the story is about the same world, but different characters."</div>
+    </div>
+
+    <hr class="divider">
+
+    <h3 style="font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--azul); margin-bottom: 16px;">Compare the two shows!</h3>
+    <p style="color:#666; margin-bottom: 20px;">Responda usando WH- questions naturalmente:</p>
+
+    <div class="question-card">
+      <div class="q-label">Comparison</div>
+      <div class="q-text">Which show do you prefer — GoT or HotD? Why?</div>
+      <div class="q-hint">💬 I prefer… because… / I think… is better because…</div>
+    </div>
+    <div class="question-card">
+      <div class="q-label">Comparison</div>
+      <div class="q-text">What is different between the two shows?</div>
+      <div class="q-hint">💬 The main difference is… / In GoT… but in HotD…</div>
+    </div>
+  </section>
+
+  <!-- ══ TAB: CONVERSAÇÃO ══ -->
+  <section class="tab-section" id="tab-practice">
+    <h2 class="section-title">Conversação Real</h2>
+    <p class="section-subtitle">Perguntas que geram conversa de verdade — não existe resposta certa. O objetivo é falar.</p>
+
+    <!-- ROUND 1 -->
+    <div class="exercise-title">🎯 Round 1 — Your opinion about GoT</div>
+    <p style="color:#666; font-size:14px; margin-bottom:20px;">O professor pergunta. Você responde com pelo menos 2 frases. Depois troca — você pergunta de volta.</p>
+
+    <div class="convo-card-block">
+
+      <div class="convo-question-card">
+        <div class="cq-wh">WHAT</div>
+        <div class="cq-question">What is in the trailer? What is the story about?</div>
+        <div class="cq-followup">
+          <span class="cq-followup-label">Follow-up →</span>
+          What do you think the show is about, based on the trailer?
+        </div>
+        <div class="cq-starters">
+          <span class="starter-tag">I saw…</span>
+          <span class="starter-tag">I think the story is about…</span>
+          <span class="starter-tag">In the trailer there is / there are…</span>
+        </div>
+      </div>
+
+      <div class="convo-question-card">
+        <div class="cq-wh">WHO</div>
+        <div class="cq-question">Who do you think the main character is? What does that person look like?</div>
+        <div class="cq-followup">
+          <span class="cq-followup-label">Follow-up →</span>
+          Do you think they are a hero or a villain? Why?
+        </div>
+        <div class="cq-starters">
+          <span class="starter-tag">I think the main character is…</span>
+          <span class="starter-tag">They look like…</span>
+          <span class="starter-tag">I think they are a hero / villain because…</span>
+        </div>
+      </div>
+
+      <div class="convo-question-card">
+        <div class="cq-wh">WHERE</div>
+        <div class="cq-question">Where do you think the story takes place? What does the place look like in the trailer?</div>
+        <div class="cq-followup">
+          <span class="cq-followup-label">Follow-up →</span>
+          Is it a real place or a fantasy world? How do you know?
+        </div>
+        <div class="cq-starters">
+          <span class="starter-tag">I think it takes place in…</span>
+          <span class="starter-tag">The place looks…</span>
+          <span class="starter-tag">I think it's a fantasy world because…</span>
+        </div>
+      </div>
+
+      <div class="convo-question-card">
+        <div class="cq-wh">HOW</div>
+        <div class="cq-question">How does the trailer make you feel? What is the mood — exciting, dark, scary?</div>
+        <div class="cq-followup">
+          <span class="cq-followup-label">Follow-up →</span>
+          What specific moment in the trailer gave you that feeling?
+        </div>
+        <div class="cq-starters">
+          <span class="starter-tag">The trailer makes me feel…</span>
+          <span class="starter-tag">It looks really… because…</span>
+          <span class="starter-tag">The part with… is really…</span>
+        </div>
+      </div>
+
+    </div>
+
+    <hr class="divider">
+
+    <!-- ROUND 2 -->
+    <div class="exercise-title">🔥 Round 2 — Would you watch it?</div>
+    <p style="color:#666; font-size:14px; margin-bottom:20px;">Sem precisar ter visto a série. Só sua opinião, baseada no que você acabou de ver.</p>
+
+    <div class="convo-card-block">
+
+      <div class="convo-question-card highlight-terracota">
+        <div class="cq-wh" style="background:var(--terracota);">WHY</div>
+        <div class="cq-question">Why would you — or wouldn't you — watch this show after seeing the trailer?</div>
+        <div class="cq-followup">
+          <span class="cq-followup-label">Follow-up →</span>
+          What would make you more interested in watching it?
+        </div>
+        <div class="cq-starters">
+          <span class="starter-tag">I would watch it because…</span>
+          <span class="starter-tag">I wouldn't watch it because…</span>
+          <span class="starter-tag">I'd be more interested if…</span>
+        </div>
+      </div>
+
+      <div class="convo-question-card highlight-terracota">
+        <div class="cq-wh" style="background:var(--terracota);">WHAT</div>
+        <div class="cq-question">What kind of person do you think watches this show? Who is it for?</div>
+        <div class="cq-followup">
+          <span class="cq-followup-label">Follow-up →</span>
+          Are you that kind of person? Do you like this type of story?
+        </div>
+        <div class="cq-starters">
+          <span class="starter-tag">I think people who like… would enjoy it.</span>
+          <span class="starter-tag">It seems like a show for people who…</span>
+          <span class="starter-tag">I think I am / I'm not that person because…</span>
+        </div>
+      </div>
+
+      <div class="convo-question-card highlight-terracota">
+        <div class="cq-wh" style="background:var(--terracota);">WHAT</div>
+        <div class="cq-question">What do you think happens next in the story?</div>
+        <div class="cq-followup">
+          <span class="cq-followup-label">Follow-up →</span>
+          Why do you think that? What gave you that idea?
+        </div>
+        <div class="cq-starters">
+          <span class="starter-tag">I think… will happen because…</span>
+          <span class="starter-tag">Maybe the characters will…</span>
+          <span class="starter-tag">The trailer shows… so I think…</span>
+        </div>
+      </div>
+
+    </div>
+
+    <hr class="divider">
+
+    <!-- ROUND 3 -->
+    <div class="exercise-title">🎬 Round 3 — Your world, your series</div>
+    <p style="color:#666; font-size:14px; margin-bottom:20px;">Esqueça GoT. Fale de uma série que você conhece de verdade.</p>
+
+    <div class="convo-card-block">
+
+      <div class="convo-question-card highlight-verde">
+        <div class="cq-wh" style="background:var(--verde);">WHAT</div>
+        <div class="cq-question">What series are you watching right now? What is it about?</div>
+        <div class="cq-followup">
+          <span class="cq-followup-label">Follow-up →</span>
+          What is it about? Would you recommend it to me?
+        </div>
+        <div class="cq-starters">
+          <span class="starter-tag">Right now I'm watching…</span>
+          <span class="starter-tag">It's about…</span>
+          <span class="starter-tag">I think it is good because…</span>
+        </div>
+      </div>
+
+      <div class="convo-question-card highlight-verde">
+        <div class="cq-wh" style="background:var(--verde);">WHO</div>
+        <div class="cq-question">Who is your favorite character from any series — and why do you like them so much?</div>
+        <div class="cq-followup">
+          <span class="cq-followup-label">Follow-up →</span>
+          What does that character do that you admire or find interesting?
+        </div>
+        <div class="cq-starters">
+          <span class="starter-tag">My favorite character is… from…</span>
+          <span class="starter-tag">I like them because…</span>
+          <span class="starter-tag">What I admire about them is…</span>
+        </div>
+      </div>
+
+      <div class="convo-question-card highlight-verde">
+        <div class="cq-wh" style="background:var(--verde);">WHERE + WHEN</div>
+        <div class="cq-question">Where and when do you usually watch series? Do you have a routine?</div>
+        <div class="cq-followup">
+          <span class="cq-followup-label">Follow-up →</span>
+          Do you watch alone or with someone? Do you watch with subtitles?
+        </div>
+        <div class="cq-starters">
+          <span class="starter-tag">I usually watch… at…</span>
+          <span class="starter-tag">I prefer watching… because…</span>
+          <span class="starter-tag">I watch alone / with… and I use subtitles in…</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="real-talk">
+      <div class="real-talk-icon">⚡</div>
+      <div>
+        <div class="real-talk-label">Desafio Final</div>
+        <p>Agora você entrevista o professor. Escolha 3 perguntas de qualquer round acima e faça você mesmo — em inglês, sem olhar os starters.</p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ══ TAB: JOGO ══ -->
+  <section class="tab-section" id="tab-game">
+    <h2 class="section-title">Question Builder 🎮</h2>
+    <p class="section-subtitle">Monte as perguntas colocando as palavras na ordem correta. Clique nas peças!</p>
+
+    <!-- SENTENCE 1 -->
+    <div class="scramble-sentence" id="sc1">
+      <div class="context">⚔️ GoT — Você quer saber quem é o líder dos Dothraki</div>
+      <div class="words-pool" id="pool1">
+        <div class="word-tile" onclick="pickWord(this,'area1','sc1')">the</div>
+        <div class="word-tile" onclick="pickWord(this,'area1','sc1')">Khal</div>
+        <div class="word-tile" onclick="pickWord(this,'area1','sc1')">is</div>
+        <div class="word-tile" onclick="pickWord(this,'area1','sc1')">Who</div>
+        <div class="word-tile" onclick="pickWord(this,'area1','sc1')">Dothraki</div>
+        <div class="word-tile" onclick="pickWord(this,'area1','sc1')">of</div>
+      </div>
+      <div class="answer-area" id="area1"></div>
+      <div class="scramble-feedback" id="fb1"></div>
+      <div class="scramble-controls">
+        <button class="btn-check" onclick="checkAnswer('area1','fb1','Who is the Khal of the Dothraki')">✓ Checar</button>
+        <button class="btn-clear" onclick="clearAnswer('area1','pool1','fb1')">↺ Resetar</button>
+      </div>
+    </div>
+
+    <!-- SENTENCE 2 -->
+    <div class="scramble-sentence" id="sc2">
+      <div class="context">🐉 HotD — Você quer saber onde os Targaryens moram</div>
+      <div class="words-pool" id="pool2">
+        <div class="word-tile" onclick="pickWord(this,'area2','sc2')">Targaryens</div>
+        <div class="word-tile" onclick="pickWord(this,'area2','sc2')">do</div>
+        <div class="word-tile" onclick="pickWord(this,'area2','sc2')">Where</div>
+        <div class="word-tile" onclick="pickWord(this,'area2','sc2')">live</div>
+        <div class="word-tile" onclick="pickWord(this,'area2','sc2')">the</div>
+      </div>
+      <div class="answer-area" id="area2"></div>
+      <div class="scramble-feedback" id="fb2"></div>
+      <div class="scramble-controls">
+        <button class="btn-check" onclick="checkAnswer('area2','fb2','Where do the Targaryens live')">✓ Checar</button>
+        <button class="btn-clear" onclick="clearAnswer('area2','pool2','fb2')">↺ Resetar</button>
+      </div>
+    </div>
+
+    <!-- SENTENCE 3 -->
+    <div class="scramble-sentence" id="sc3">
+      <div class="context">⚔️ GoT — Você quer saber quantas temporadas a série tem</div>
+      <div class="words-pool" id="pool3">
+        <div class="word-tile" onclick="pickWord(this,'area3','sc3')">seasons</div>
+        <div class="word-tile" onclick="pickWord(this,'area3','sc3')">does</div>
+        <div class="word-tile" onclick="pickWord(this,'area3','sc3')">GoT</div>
+        <div class="word-tile" onclick="pickWord(this,'area3','sc3')">How</div>
+        <div class="word-tile" onclick="pickWord(this,'area3','sc3')">many</div>
+        <div class="word-tile" onclick="pickWord(this,'area3','sc3')">have</div>
+      </div>
+      <div class="answer-area" id="area3"></div>
+      <div class="scramble-feedback" id="fb3"></div>
+      <div class="scramble-controls">
+        <button class="btn-check" onclick="checkAnswer('area3','fb3','How many seasons does GoT have')">✓ Checar</button>
+        <button class="btn-clear" onclick="clearAnswer('area3','pool3','fb3')">↺ Resetar</button>
+      </div>
+    </div>
+
+    <!-- SENTENCE 4 -->
+    <div class="scramble-sentence" id="sc4">
+      <div class="context">🐉 HotD — Você quer saber por que a família Targaryen é importante</div>
+      <div class="words-pool" id="pool4">
+        <div class="word-tile" onclick="pickWord(this,'area4','sc4')">important</div>
+        <div class="word-tile" onclick="pickWord(this,'area4','sc4')">the</div>
+        <div class="word-tile" onclick="pickWord(this,'area4','sc4')">Why</div>
+        <div class="word-tile" onclick="pickWord(this,'area4','sc4')">is</div>
+        <div class="word-tile" onclick="pickWord(this,'area4','sc4')">Targaryen</div>
+        <div class="word-tile" onclick="pickWord(this,'area4','sc4')">family</div>
+      </div>
+      <div class="answer-area" id="area4"></div>
+      <div class="scramble-feedback" id="fb4"></div>
+      <div class="scramble-controls">
+        <button class="btn-check" onclick="checkAnswer('area4','fb4','Why is the Targaryen family important')">✓ Checar</button>
+        <button class="btn-clear" onclick="clearAnswer('area4','pool4','fb4')">↺ Resetar</button>
+      </div>
+    </div>
+
+    <div class="real-talk" style="margin-top:32px;">
+      <div class="real-talk-icon">🏆</div>
+      <div>
+        <div class="real-talk-label">Desafio final</div>
+        <p>Crie você mesmo uma WH- question sobre Game of Thrones ou House of the Dragon e diga para o professor — sem olhar os exemplos!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ TAB: PASSADO (TASTE) ══ -->
+  <section class="tab-section" id="tab-pasttaste">
+    <h2 class="section-title">A First Taste of the Past</h2>
+    <p class="section-subtitle">Não é uma aula de passado — é só um gostinho. Chunks prontos que você já pode usar.</p>
+
+    <div class="hook-card" style="background: var(--mostarda);">
+      <div class="eyebrow">Por que chunks?</div>
+      <h2 style="font-size:22px;">Você não precisa saber a gramática do passado pra usar essas frases.</h2>
+      <p>Aprenda como bloco — igual a uma expressão. O cérebro guarda o som antes de entender a regra.</p>
+    </div>
+
+    <div class="exercise-title" style="margin-top:8px;">⚔️ Chunks do passado — contexto GoT & HotD</div>
+
+    <div class="cards-grid" style="grid-template-columns: 1fr;">
+
+      <div class="past-chunk-card">
+        <div class="pc-situation">💬 Você acabou de assistir o trailer e quer reagir</div>
+        <div class="pc-chunk">It <strong>was</strong> amazing!</div>
+        <div class="pc-phonetic">/ ɪt wəz əˈmeɪzɪŋ /</div>
+        <div class="pc-tip">→ "was" = forma passada de "is". Aqui já vira chunk — não precisa pensar na regra.</div>
+        <div class="pc-examples">
+          <span class="pc-ex">The trailer <strong>was</strong> incredible.</span>
+          <span class="pc-ex">The dragons <strong>were</strong> awesome!</span>
+        </div>
+      </div>
+
+      <div class="past-chunk-card">
+        <div class="pc-situation">💬 Você quer dizer que a série começou em 2011</div>
+        <div class="pc-chunk">Game of Thrones <strong>started</strong> in 2011.</div>
+        <div class="pc-phonetic">/ ˈɡeɪm əv ˈθroʊnz ˈstɑːrtɪd /</div>
+        <div class="pc-tip">→ Chunk de fato. Você não precisa conjugar nada — só use essa frase pronta.</div>
+        <div class="pc-examples">
+          <span class="pc-ex">House of the Dragon <strong>started</strong> in 2022.</span>
+          <span class="pc-ex">The show <strong>ended</strong> in 2019.</span>
+        </div>
+      </div>
+
+      <div class="past-chunk-card">
+        <div class="pc-situation">💬 Você quer dizer que alguém morreu na série</div>
+        <div class="pc-chunk">He / She <strong>died</strong> in the show.</div>
+        <div class="pc-phonetic">/ hiː daɪd ɪn ðə ʃoʊ /</div>
+        <div class="pc-tip">→ Muito útil pra falar de GoT — onde todo mundo morre! 😅</div>
+        <div class="pc-examples">
+          <span class="pc-ex">Ned Stark <strong>died</strong> in Season 1.</span>
+          <span class="pc-ex">A lot of characters <strong>died</strong> in this show.</span>
+        </div>
+      </div>
+
+      <div class="past-chunk-card">
+        <div class="pc-situation">💬 Você quer dizer que não viu / não assistiu ainda</div>
+        <div class="pc-chunk">I <strong>didn't</strong> watch it yet.</div>
+        <div class="pc-phonetic">/ aɪ ˈdɪdnt wɒtʃ ɪt jɛt /</div>
+        <div class="pc-tip">→ Chunk essencial pra não travar quando alguém pergunta se você viu a série!</div>
+        <div class="pc-examples">
+          <span class="pc-ex">I <strong>didn't</strong> see House of the Dragon yet.</span>
+          <span class="pc-ex">I <strong>didn't</strong> finish Season 1.</span>
+        </div>
+      </div>
+
+      <div class="past-chunk-card">
+        <div class="pc-situation">💬 Você quer perguntar se a pessoa assistiu</div>
+        <div class="pc-chunk"><strong>Did</strong> you watch Game of Thrones?</div>
+        <div class="pc-phonetic">/ dɪd juː wɒtʃ /</div>
+        <div class="pc-tip">→ A pergunta mais natural pra iniciar uma conversa sobre séries. Guarda como bloco.</div>
+        <div class="pc-examples">
+          <span class="pc-ex"><strong>Did</strong> you watch House of the Dragon?</span>
+          <span class="pc-ex"><strong>Did</strong> you like the trailer?</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="real-talk">
+      <div class="real-talk-icon">🧠</div>
+      <div>
+        <div class="real-talk-label">Regra simples por enquanto</div>
+        <p>Passado regular = verbo + <strong>-ed</strong> → start<strong>ed</strong>, watch<strong>ed</strong>, end<strong>ed</strong><br>
+        Passado irregular = forma própria → is → <strong>was</strong> / die → <strong>died</strong> / see → <strong>saw</strong><br>
+        Negativa = <strong>didn't</strong> + verbo normal → "I didn't watch"<br>
+        Pergunta = <strong>Did</strong> + you + verbo normal → "Did you watch?"</p>
+      </div>
+    </div>
+
+    <div class="exercise-title" style="margin-top:32px;">🗣️ Pratique agora — diga em voz alta</div>
+    <div class="cards-grid">
+      <div class="info-card azul">
+        <div class="card-label">Diga isso</div>
+        <div class="card-word" style="font-size:16px;">The trailer was really good!</div>
+      </div>
+      <div class="info-card mostarda">
+        <div class="card-label">Diga isso</div>
+        <div class="card-word" style="font-size:16px;">I didn't watch GoT yet.</div>
+      </div>
+      <div class="info-card verde">
+        <div class="card-label">Pergunte isso</div>
+        <div class="card-word" style="font-size:16px;">Did you watch House of the Dragon?</div>
+      </div>
+      <div class="info-card terracota">
+        <div class="card-label">Diga isso</div>
+        <div class="card-word" style="font-size:16px;">The dragons were amazing!</div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ══ TAB: GÍRIAS ══ -->
+  <section class="tab-section" id="tab-slang">
+    <h2 class="section-title">Reaction Slang 🤯</h2>
+    <p class="section-subtitle">Expressões reais que as pessoas usam pra reagir — igual você vê em séries e filmes. Tente adivinhar o significado antes de revelar!</p>
+
+    <div class="hook-card" style="background: #1a1a2e; position:relative;">
+      <div class="eyebrow" style="color:var(--mostarda);">Contexto</div>
+      <h2 style="font-size:20px;">You're watching the trailer. The dragon appears. You say…</h2>
+      <p style="opacity:0.85;">Essas são as reações que saem naturais quando você assiste algo épico em inglês.</p>
+    </div>
+
+    <div class="slang-grid">
+
+      <div class="slang-card">
+        <div class="slang-emoji">😱</div>
+        <div class="slang-expression">Oh my God!</div>
+        <div class="slang-phonetic">/ oʊ maɪ ɡɒd /</div>
+        <div class="slang-context">Quando você vê algo chocante ou surpreendente</div>
+        <div class="slang-example">"Oh my God, the dragon is huge!"</div>
+        <button class="reveal-slang-btn" onclick="toggleSlang(this)">👁 Ver tradução</button>
+        <div class="slang-translation">Meu Deus! / Nossa!</div>
+      </div>
+
+      <div class="slang-card">
+        <div class="slang-emoji">🤩</div>
+        <div class="slang-expression">No way!</div>
+        <div class="slang-phonetic">/ noʊ weɪ /</div>
+        <div class="slang-context">Quando você não acredita no que viu ou ouviu</div>
+        <div class="slang-example">"No way! He died?!"</div>
+        <button class="reveal-slang-btn" onclick="toggleSlang(this)">👁 Ver tradução</button>
+        <div class="slang-translation">Não acredito! / Impossível! / Sério?!</div>
+      </div>
+
+      <div class="slang-card">
+        <div class="slang-emoji">😤</div>
+        <div class="slang-expression">Oh come on!</div>
+        <div class="slang-phonetic">/ oʊ kʌm ɒn /</div>
+        <div class="slang-context">Quando algo frustra você ou parece injusto</div>
+        <div class="slang-example">"Oh come on! Why did they cancel the show?!"</div>
+        <button class="reveal-slang-btn" onclick="toggleSlang(this)">👁 Ver tradução</button>
+        <div class="slang-translation">Ah, que saco! / Não tô acreditando! / Vamos lá!</div>
+      </div>
+
+      <div class="slang-card">
+        <div class="slang-emoji">😲</div>
+        <div class="slang-expression">Oh goodness!</div>
+        <div class="slang-phonetic">/ oʊ ˈɡʊdnəs /</div>
+        <div class="slang-context">Versão mais suave de "Oh my God" — surpresa genuína</div>
+        <div class="slang-example">"Oh goodness, that scene was intense!"</div>
+        <button class="reveal-slang-btn" onclick="toggleSlang(this)">👁 Ver tradução</button>
+        <div class="slang-translation">Minha nossa! / Puxa vida! / Caramba!</div>
+      </div>
+
+      <div class="slang-card">
+        <div class="slang-emoji">🔥</div>
+        <div class="slang-expression">That's insane!</div>
+        <div class="slang-phonetic">/ ðæts ɪnˈseɪn /</div>
+        <div class="slang-context">Quando algo é épico, absurdo ou impressionante demais</div>
+        <div class="slang-example">"That's insane! Three dragons in one scene!"</div>
+        <button class="reveal-slang-btn" onclick="toggleSlang(this)">👁 Ver tradução</button>
+        <div class="slang-translation">Isso é absurdo! / Que loucura! / Incrível demais!</div>
+      </div>
+
+      <div class="slang-card">
+        <div class="slang-emoji">😮</div>
+        <div class="slang-expression">What the heck?!</div>
+        <div class="slang-phonetic">/ wʌt ðə hɛk /</div>
+        <div class="slang-context">Confusão ou choque — versão "segura" de "What the hell"</div>
+        <div class="slang-example">"What the heck is happening in this show?!"</div>
+        <button class="reveal-slang-btn" onclick="toggleSlang(this)">👁 Ver tradução</button>
+        <div class="slang-translation">Que diabos?! / O que foi isso?! / Que situação!</div>
+      </div>
+
+      <div class="slang-card">
+        <div class="slang-emoji">😬</div>
+        <div class="slang-expression">Oh shoot!</div>
+        <div class="slang-phonetic">/ oʊ ʃuːt /</div>
+        <div class="slang-context">Quando algo dá errado ou você fica chocado — substituto polido de "Oh sh*t"</div>
+        <div class="slang-example">"Oh shoot, I didn't see that coming!"</div>
+        <button class="reveal-slang-btn" onclick="toggleSlang(this)">👁 Ver tradução</button>
+        <div class="slang-translation">Merda! (versão educada) / Droga! / Nossa!</div>
+      </div>
+
+      <div class="slang-card">
+        <div class="slang-emoji">🫠</div>
+        <div class="slang-expression">I can't even!</div>
+        <div class="slang-phonetic">/ aɪ kænt ˈiːvən /</div>
+        <div class="slang-context">Quando você fica tão surpreso que não consegue nem terminar a frase</div>
+        <div class="slang-example">"That ending — I can't even!"</div>
+        <button class="reveal-slang-btn" onclick="toggleSlang(this)">👁 Ver tradução</button>
+        <div class="slang-translation">Não consigo nem / Não dá pra acreditar / Tô sem palavras</div>
+      </div>
+
+      <div class="slang-card">
+        <div class="slang-emoji">👏</div>
+        <div class="slang-expression">That's epic!</div>
+        <div class="slang-phonetic">/ ðæts ˈɛpɪk /</div>
+        <div class="slang-context">Quando algo é grandioso, impressionante, cinematográfico</div>
+        <div class="slang-example">"The dragon scene is epic!"</div>
+        <button class="reveal-slang-btn" onclick="toggleSlang(this)">👁 Ver tradução</button>
+        <div class="slang-translation">Isso é épico! / Que cena incrível! / Demais!</div>
+      </div>
+
+      <div class="slang-card">
+        <div class="slang-emoji">💀</div>
+        <div class="slang-expression">I'm dead! 💀</div>
+        <div class="slang-phonetic">/ aɪm dɛd /</div>
+        <div class="slang-context">Quando algo é TÃO engraçado ou chocante que você "morreu" de rir ou surpresa</div>
+        <div class="slang-example">"That line was so funny — I'm dead!"</div>
+        <button class="reveal-slang-btn" onclick="toggleSlang(this)">👁 Ver tradução</button>
+        <div class="slang-translation">Morro não! / Tô morto de rir! / Que absurdo!</div>
+      </div>
+
+    </div>
+
+    <div class="real-talk" style="margin-top:8px;">
+      <div class="real-talk-icon">🎬</div>
+      <div>
+        <div class="real-talk-label">Desafio</div>
+        <p>Assista um trecho do trailer de novo e use pelo menos <strong>3 dessas expressões</strong> em voz alta enquanto assiste. É assim que elas entram naturalmente no seu inglês.</p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ══ TAB: STUDY PLAN ══ -->
+  <section class="tab-section" id="tab-studyplan">
+
+    <h2 class="section-title">Study Plan 📅</h2>
+    <p class="section-subtitle">Dois dias de prática fora da aula — simples, direto, sem desculpa.</p>
+
+    <div class="sp-day-card sp-day1">
+      <div class="sp-day-header">
+        <div class="sp-day-badge">Day 01</div>
+        <div class="sp-day-title">Watch & Write</div>
+        <div class="sp-day-time">⏱ 20–30 min</div>
+      </div>
+      <div class="sp-day-body">
+
+        <div class="sp-step">
+          <div class="sp-step-num">1</div>
+          <div class="sp-step-content">
+            <div class="sp-step-title">Escolha um trailer</div>
+            <div class="sp-step-desc">Assista o trailer do <strong>Game of Thrones</strong> ou do <strong>House of the Dragon</strong> — ou os dois. Pelo menos 2 vezes. Na segunda vez, tente ativar as legendas em inglês (CC).</div>
+          </div>
+        </div>
+
+        <div class="sp-step">
+          <div class="sp-step-num">2</div>
+          <div class="sp-step-content">
+            <div class="sp-step-title">Escreva um resumo em inglês</div>
+            <div class="sp-step-desc">Escreva <strong>5 a 8 frases</strong> descrevendo o que você viu. Use as WH- words como guia:</div>
+            <div class="sp-checklist">
+              <div class="sp-check"><span>📌</span> <em>WHO</em> is in the trailer?</div>
+              <div class="sp-check"><span>📌</span> <em>WHAT</em> happens?</div>
+              <div class="sp-check"><span>📌</span> <em>WHERE</em> is the story?</div>
+              <div class="sp-check"><span>📌</span> <em>HOW</em> does it make you feel?</div>
+              <div class="sp-check"><span>📌</span> <em>WHY</em> do you think people love this show?</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sp-step">
+          <div class="sp-step-num">3</div>
+          <div class="sp-step-content">
+            <div class="sp-step-title">Anote 3 palavras novas</div>
+            <div class="sp-step-desc">Escolha 3 palavras do trailer que você não conhecia. Escreva a palavra, o que você acha que significa, e um exemplo seu.</div>
+          </div>
+        </div>
+
+        <div class="sp-tip-box">
+          💡 <strong>Dica:</strong> Não precisa ser perfeito. Escreva como você consegue — o professor vai revisar na próxima aula.
+        </div>
+
+      </div>
+    </div>
+
+    <div class="sp-day-card sp-day2">
+      <div class="sp-day-header">
+        <div class="sp-day-badge">Day 02</div>
+        <div class="sp-day-title">Choose & Record</div>
+        <div class="sp-day-time">⏱ 15–20 min</div>
+      </div>
+      <div class="sp-day-body">
+
+        <div class="sp-step">
+          <div class="sp-step-num">1</div>
+          <div class="sp-step-content">
+            <div class="sp-step-title">Escolha UM trailer</div>
+            <div class="sp-step-desc">Game of Thrones <strong>ou</strong> House of the Dragon — escolha o que você curtiu mais no Day 01. Assista uma vez antes de gravar.</div>
+          </div>
+        </div>
+
+        <div class="sp-step">
+          <div class="sp-step-num">2</div>
+          <div class="sp-step-content">
+            <div class="sp-step-title">Grave um áudio descrevendo o trailer</div>
+            <div class="sp-step-desc">Use o celular e grave <strong>1 minuto falando</strong> sobre o que você viu. Não precisa ser longo — seja direto. Guia de o que falar:</div>
+            <div class="sp-checklist">
+              <div class="sp-check"><span>🎙</span> "This trailer is about…"</div>
+              <div class="sp-check"><span>🎙</span> "The main character is… and they…"</div>
+              <div class="sp-check"><span>🎙</span> "The story takes place in…"</div>
+              <div class="sp-check"><span>🎙</span> "I think this show is… because…"</div>
+              <div class="sp-check"><span>🎙</span> Use pelo menos 1 gíria de reação: <em>"No way!", "That's epic!", "I can't even!"</em></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sp-step">
+          <div class="sp-step-num">3</div>
+          <div class="sp-step-content">
+            <div class="sp-step-title">Mande o áudio pro professor</div>
+            <div class="sp-step-desc">Manda no WhatsApp antes da próxima aula. Sem edição, sem refazer mil vezes — primeira tentativa conta.</div>
+          </div>
+        </div>
+
+        <div class="sp-tip-box sp-tip-green">
+          🎯 <strong>Objetivo:</strong> Não é ser perfeito — é falar. 1 minuto em inglês fora da aula já é uma vitória enorme no A2→B1.
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+  <strong>Protocolo do Inglês</strong> · Módulo 03 · WH- Questions · inglês do mundo real 🌍
+</footer>
+
+<script>
+  // ── TABS ──
+  function showTab(id) {
+    document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    event.currentTarget.classList.add('active');
+  }
+
+  // ── REVEAL ANSWERS ──
+  function toggleAnswer(id) {
+    const box = document.getElementById(id);
+    box.classList.toggle('visible');
+    const btn = event.currentTarget;
+    btn.textContent = box.classList.contains('visible') ? '🙈 Esconder respostas' : '💡 Ver respostas modelo';
+  }
+
+  // ── SLANG REVEAL ──
+  function toggleSlang(btn) {
+    const translation = btn.nextElementSibling;
+    translation.classList.toggle('visible');
+    btn.textContent = translation.classList.contains('visible') ? '🙈 Esconder' : '👁 Ver tradução';
+  }
+
+  // ── SCRAMBLE GAME ──
+  function pickWord(tile, areaId, scId) {
+    if (tile.classList.contains('used')) return;
+    tile.classList.add('used');
+    const area = document.getElementById(areaId);
+    const placed = document.createElement('div');
+    placed.className = 'placed-tile';
+    placed.textContent = tile.textContent;
+    placed.dataset.origin = tile.dataset.index || tile.textContent;
+    placed.onclick = function() {
+      tile.classList.remove('used');
+      area.classList.remove('correct','wrong');
+      placed.remove();
+      document.getElementById(areaId.replace('area','fb')).textContent = '';
+    };
+    area.appendChild(placed);
+    area.classList.remove('correct','wrong');
+  }
+
+  function checkAnswer(areaId, fbId, correct) {
+    const area = document.getElementById(areaId);
+    const tiles = area.querySelectorAll('.placed-tile');
+    const answer = Array.from(tiles).map(t => t.textContent).join(' ');
+    const fb = document.getElementById(fbId);
+    if (answer.toLowerCase() === correct.toLowerCase()) {
+      area.classList.add('correct'); area.classList.remove('wrong');
+      fb.textContent = '✅ Perfeito!'; fb.className = 'scramble-feedback ok';
+    } else {
+      area.classList.add('wrong'); area.classList.remove('correct');
+      fb.textContent = '❌ Tente de novo!'; fb.className = 'scramble-feedback no';
+    }
+  }
+
+  function clearAnswer(areaId, poolId, fbId) {
+    const area = document.getElementById(areaId);
+    area.innerHTML = '';
+    area.classList.remove('correct','wrong');
+    document.getElementById(poolId).querySelectorAll('.word-tile').forEach(t => t.classList.remove('used'));
+    document.getElementById(fbId).textContent = '';
+  }
+</script>
+</body>
+</html>
